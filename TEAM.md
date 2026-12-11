@@ -1,6 +1,6 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
+- **Tên nhóm:** ABC (khớp `group_name` trong `submission/group_info.json`)
 - **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
 - **Link repo nhóm:** TODO
 
