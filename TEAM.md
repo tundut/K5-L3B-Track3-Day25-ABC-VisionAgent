@@ -21,14 +21,14 @@ Phần Stress Test & QA được chia theo đầu việc: Tuấn Đức chạy v
 
 INDIVIDUAL — mỗi thành viên tự khai đóng góp và điều đã học.
 
-Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành họ tên không dấu và MSSV của mình, rồi **tự** điền.
+Mỗi thành viên tự khai mục cá nhân bằng họ tên không dấu và MSSV, chỉ ghi phần việc mình thực sự đóng góp.
 
-## HoVaTen-MSSV
+## NguyenPhanTuanDuc-2A202603818
 
-- Vai trò:
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Vai trò: Infra & Sweep Lead.
+- Phần đã làm (file / commit): Host endpoint Qwen3-VL-4B-Instruct trên Colab T4 qua FastAPI/ngrok và xác nhận endpoint hoạt động bằng ping/pong; hoàn thiện `find_sweet_spot` trong `src/lab25/sweep.py`; chạy token sweep ở bốn mức, ghi kết quả vào `submission/token_sweep.csv` và mục 3 của `submission/report.md` (commit `2cc25a2`); đánh giá kết quả abstention/injection và đóng góp số liệu cho mục 5–6 của báo cáo.
+- Điều đã hiểu được: Tăng `max_pixels` làm số visual token và bộ nhớ tăng nhưng không đảm bảo IoU tốt hơn. Trên ảnh sweep duy nhất, mức `50176` đạt IoU cao nhất (`0.5458`) và là sweet spot đo được; cần ghi rõ kết quả này chưa thể khái quát cho các ảnh khác.
+- Khó khăn và cách xử lý: Lần sweep đầu bị dừng vì `to_standard_box` còn TODO trong phần converter do Cường phụ trách. Sau khi converter được hoàn thiện, chạy lại đủ bốn mức và ghi kết quả; không sửa chồng phần việc của thành viên khác.
 
 ## HuynhVanCuong-2A202603866
 
