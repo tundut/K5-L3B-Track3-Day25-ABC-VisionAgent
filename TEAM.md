@@ -29,3 +29,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit):
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
+
+## HuynhVanCuong-2A202603866
+
+- Vai trò: Data & Probe Lead.
+- Phần đã làm (file / commit): `src/lab25/geometry.py` — `iou`, `box_errors`, `prediction_errors`, `wilson_ci` (commit `40f4c9d`); `src/lab25/probe.py` — `convert_with`, `infer_convention` (commit `bc15643`); chạy `run_lab.py probe` trên endpoint thật, điền `submission/converter.py`, ghi `convention_probe.json` (commit `c936691`); kiểm tra 13 ảnh và `gold.jsonl` bằng `run_lab.py check`; viết mục 1–2 của `report.md`.
+- Điều đã hiểu được: cùng một box có thể bị hiểu theo nhiều quy ước (0–1000 / 0–1 / pixel, xyxy / yxyx), nên phải đo bằng probe có gold box rồi chọn giả thuyết có mean IoU cao nhất thay vì đoán theo tài liệu. Kết quả trên endpoint của nhóm là `norm1000/xyxy`. Wilson CI cho thấy với N=3 khoảng tin cậy rất rộng (2/3 cho [0.21, 0.94]), nên số liệu chỉ mang tính minh hoạ.
+- Khó khăn và cách xử lý: `probe_damage` chỉ đạt IoU 0.09 dù quy ước đúng, vì model khoanh cả thùng thay vì góc móp. Tôi tách hai nguyên nhân bằng cách so bảng 6 giả thuyết (norm1000/xyxy vượt hẳn các giả thuyết khác) và ghi rõ đây là lỗi grounding, không phải lỗi converter. Nhánh ảnh của nhóm tách ra từ trước commit code của tôi nên phải merge trước khi chạy probe, và tôi chạy `pytest` sau khi merge để chắc không vỡ pipeline.
