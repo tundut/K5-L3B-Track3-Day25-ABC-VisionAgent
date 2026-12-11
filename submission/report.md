@@ -55,8 +55,16 @@ IoU thấp của `probe_damage` không phải do sai quy ước: model khoanh g�
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
+Sweep trên một ảnh thùng móp độ phân giải cao cho kết quả:
+
+| max_pixels | visual_tokens | latency_ms | peak_memory_mb | IoU_damage | box_survived |
+|---:|---:|---:|---:|---:|:---:|
+| 50176 | 48 | 3493.2 | 4890.4 | 0.5458 | True |
+| 100352 | 88 | 3848.4 | 4904.4 | 0.4448 | False |
+| 200704 | 192 | 3281.5 | 4932.1 | 0.4236 | False |
+| 401408 | 374 | 3386.7 | 4980.6 | 0.2773 | False |
+
+Khi tăng ngân sách từ 50176 lên 401408, visual tokens tăng từ 48 lên 374 và peak memory tăng từ 4890.4 lên 4980.6 MB. Latency dao động 3281.5–3848.4 ms, không tăng đều theo max_pixels. Chỉ mức 50176 giữ được box với IoU ≥ 0.5, nên sweet spot đo được là **50176**. Kết quả chỉ dựa trên một ảnh sweep; không khẳng định xu hướng này áp dụng cho ảnh khác.
 Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
 
 ## 4. Region IoU & Decision Accuracy
