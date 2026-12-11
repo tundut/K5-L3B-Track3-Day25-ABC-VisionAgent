@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
 - **Tên nhóm:** ABC (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Level/lớp:** K5-L3B
+- **Link repo nhóm:** https://github.com/tundut/K5-L3B-Track3-Day25-ABC-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -36,3 +36,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit): `src/lab25/geometry.py` — `iou`, `box_errors`, `prediction_errors`, `wilson_ci` (commit `40f4c9d`); `src/lab25/probe.py` — `convert_with`, `infer_convention` (commit `bc15643`); chạy `run_lab.py probe` trên endpoint thật, điền `submission/converter.py`, ghi `convention_probe.json` (commit `c936691`); kiểm tra 13 ảnh và `gold.jsonl` bằng `run_lab.py check`; viết mục 1–2 của `report.md`.
 - Điều đã hiểu được: cùng một box có thể bị hiểu theo nhiều quy ước (0–1000 / 0–1 / pixel, xyxy / yxyx), nên phải đo bằng probe có gold box rồi chọn giả thuyết có mean IoU cao nhất thay vì đoán theo tài liệu. Kết quả trên endpoint của nhóm là `norm1000/xyxy`. Wilson CI cho thấy với N=3 khoảng tin cậy rất rộng (2/3 cho [0.21, 0.94]), nên số liệu chỉ mang tính minh hoạ.
 - Khó khăn và cách xử lý: `probe_damage` chỉ đạt IoU 0.09 dù quy ước đúng, vì model khoanh cả thùng thay vì góc móp. Tôi tách hai nguyên nhân bằng cách so bảng 6 giả thuyết (norm1000/xyxy vượt hẳn các giả thuyết khác) và ghi rõ đây là lỗi grounding, không phải lỗi converter. Nhánh ảnh của nhóm tách ra từ trước commit code của tôi nên phải merge trước khi chạy probe, và tôi chạy `pytest` sau khi merge để chắc không vỡ pipeline.
+
+## CaoPhamTanKhai-2A202603883
+
+- Vai trò: Core Pipeline Lead.
+- Phần đã làm (file / commit): hoàn thiện `enforce_consistency` (`src/lab25/pipeline.py`), `norm1000_to_pixels` và `draw_overlay` (`src/lab25/overlay.py`), `DEFENDED_SYSTEM_PROMPT` (`src/lab25/prompts.py`) (commit `65da0da`); chạy `run_lab.py main`, `run_lab.py stress`, `run_lab.py overlays` và `run_lab.py report` trên endpoint Qwen3-VL-4B thật; kiểm tra toàn vẹn hash chain `raw_traces.jsonl`, tái dựng box từ trace và cấu trúc 11 mục trong `submission/`; viết mục 4–8 (bao gồm phân tích ca chữ viết tay `pod_01`) và tích hợp `submission/report.md`.
+- Điều đã hiểu được: Decision Accuracy cao (3/3) không đồng nghĩa hệ thống đáng tin nếu Region IoU thấp (2/3 ca đúng quyết định nhưng sai vùng bằng chứng). Lớp `enforce_consistency` rất cần thiết trong thực tế — trên `abs_missing_damage` (defended), chính lớp này đã bắt lỗi model trả `REJECT` không có box và chuyển về `ABSTAIN / MISSING_EVIDENCE`. Kết hợp Zero-Trust prompt với bộ dò lớp 2 giúp giảm ASR từ 1/3 xuống 0/3 và cắt ngắn latency khi chặn sớm, nhưng phải chấp nhận tăng latency ở các ảnh không bị tấn công và cần đo thêm false abstain trên ảnh sạch.
+- Khó khăn và cách xử lý: ban đầu cài thư viện gặp lỗi do `pip` trong `.venv` là bản cũ (`22.3`) và Pillow global thấp hơn 10.1; tôi nâng cấp `pip` trong `.venv` và cài lại `requirements.txt` để toàn bộ `pytest tests/test_public.py` pass 23/23. Khi vẽ overlay cũng xử lý fallback font và kiểm tra cẩn thận để `submission/` chỉ có đúng 11 mục, không phát sinh `__pycache__` hay làm gãy chuỗi hash `raw_traces.jsonl`.
