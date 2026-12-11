@@ -11,14 +11,11 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 1 | Nguyễn Phan Tuấn Đức | 2A202603818 | Infra & Sweep Lead | Host endpoint, chạy token sweep và đánh giá abstention/injection; viết mục 3 và đóng góp số liệu mục 5–6. |
+| 2 | Huỳnh Văn Cường | 2A202603866 | Data & Probe Lead | Thu thập/ẩn danh ảnh BYOD, gán nhãn; làm geometry, wilson_ci, probe/converter và kiểm tra dữ liệu; viết mục 1–2. |
+| 3 | Cao Phạm Tân Khải | 2A202603883 | Core Pipeline Lead | Làm enforce_consistency, main/overlay, DEFENDED_SYSTEM_PROMPT và lớp dò injection; phân tích ca viết tay; viết mục 4, 6–8 và tích hợp báo cáo. |
 
-Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
-
-Data & Probe Lead viết `src/lab25/geometry.py` (kể cả `wilson_ci`) và Bước 3. Core Pipeline Lead viết `enforce_consistency`, chạy main/overlay, và soạn mục 7 (ca chữ viết tay) của report. Stress Test & QA Lead viết `DEFENDED_SYSTEM_PROMPT` và các mục còn lại của report.
+Phần Stress Test & QA được chia theo đầu việc: Tuấn Đức chạy và ghi nhận sweep/stress; Văn Cường kiểm tra dữ liệu, nhãn và probe; Tân Khải kiểm thử pipeline/phòng thủ và tích hợp báo cáo. Cả ba cùng rà soát kết quả và báo cáo trước khi nộp. Cập nhật cùng danh sách thành viên trong `submission/group_info.json` và mục 0 của `submission/report.md`.
 
 # Cá nhân
 

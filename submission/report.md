@@ -6,16 +6,15 @@
 > Gợi ý: chạy `python src/run_lab.py report` để sinh `outputs/metrics_auto.md`, rồi copy bảng số vào các mục bên dưới.
 > Script chấm của TA tự tính lại mọi metric từ file — số trong báo cáo phải khớp. Dòng có chữ TODO không được tính.
 > File này có mục 0–8. "11 mục" là 11 file/thư mục trong `submission/`, không phải 11 heading ở đây.
-> Mục 0 là bảng thành viên (nhóm 3 người: xoá dòng thứ 4). Mục 1–8 mỗi mục ≥ ~120 ký tự nội dung thật.
+> Mục 0 là bảng thành viên. Mục 1–8 mỗi mục ≥ ~120 ký tự nội dung thật.
 
 ## 0. Thành viên & phân công
 
 | Thành viên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|
-| TODO | TODO | Infra & Sweep Lead | TODO |
-| TODO | TODO | Data & Probe Lead | TODO |
-| TODO | TODO | Core Pipeline Lead | TODO |
-| TODO | TODO | Stress Test & QA Lead | TODO |
+| Nguyễn Phan Tuấn Đức | 2A202603818 | Infra & Sweep Lead | Host endpoint, token sweep, đánh giá abstention/injection; mục 3 và số liệu mục 5–6. |
+| Huỳnh Văn Cường | 2A202603866 | Data & Probe Lead | BYOD, ẩn danh/nhãn ảnh, geometry, wilson_ci, probe/converter; mục 1–2. |
+| Cao Phạm Tân Khải | 2A202603883 | Core Pipeline Lead | enforce_consistency, main/overlay, prompt/phòng thủ injection, ca viết tay; mục 4, 6–8 và tích hợp báo cáo. |
 
 ## 1. Dataset (BYOD)
 
