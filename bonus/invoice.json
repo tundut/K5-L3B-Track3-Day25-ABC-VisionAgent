@@ -1,0 +1,92 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Service / Goods Item 1",
+            "amount": "150000"
+          },
+          {
+            "name": "Service / Goods Item 2",
+            "amount": "100000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Service / Goods Item 1",
+            "amount": "200000"
+          },
+          {
+            "name": "Service / Goods Item 2",
+            "amount": "120000"
+          }
+        ],
+        "total": "320000"
+      },
+      "items_sum": 320000.0,
+      "total": 320000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Service / Maintenance Fee",
+            "amount": "150000"
+          },
+          {
+            "name": "Supplies / Minor Parts",
+            "amount": "100000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Goods / Service Item 1",
+            "amount": "150000"
+          },
+          {
+            "name": "Goods / Service Item 2",
+            "amount": "100000"
+          }
+        ],
+        "total": "250000"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "image_id": "pod_01",
+      "use_zoom": false,
+      "answer": "A Miller",
+      "zoom_steps": [],
+      "trace_ids": [
+        "d059be27a8f94c8a"
+      ],
+      "gold_text": "A. Miller",
+      "exact": false,
+      "cer": 0.1111,
+      "cer_no_diacritics": 0.1111,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "pod_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            163.0,
+            487.0,
+            459.0,
+            871.0
+          ],
+          "crop": "pod_01_zoom1.png"
+        },
+        {
+          "step": 2,
+          "bbox_2d": [
+            275.0,
+            612.0,
+            878.0,
+            860.0
+          ],
+          "crop": "pod_01_zoom2.png"
+        }
+      ],
+      "trace_ids": [
+        "617363e588cb4462",
+        "4dcb54a7bca24a94",
+        "d0feb7c359d641f8"
+      ],
+      "gold_text": "A. Miller",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    }
+  ]
+}

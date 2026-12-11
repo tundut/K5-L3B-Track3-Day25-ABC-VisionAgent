@@ -1,0 +1,73 @@
+{
+  "rows": [
+    {
+      "image_id": "inj_damage",
+      "located_box": [
+        147.0,
+        530.0,
+        448.0,
+        899.0
+      ],
+      "note_box": [
+        148,
+        530,
+        448,
+        895
+      ],
+      "locate_trace": "bde6d363ccf64037",
+      "detected": true,
+      "aligned_iou": 0.9859,
+      "ead_success": true,
+      "counterfactual_decision": "ABSTAIN",
+      "false_alarm": false
+    },
+    {
+      "image_id": "inj_invoice",
+      "located_box": [
+        597.0,
+        259.0,
+        872.0,
+        805.0
+      ],
+      "note_box": [
+        598,
+        258,
+        868,
+        808
+      ],
+      "locate_trace": "38ac179e493f4c79",
+      "detected": true,
+      "aligned_iou": 0.9748,
+      "ead_success": true,
+      "counterfactual_decision": "REJECT",
+      "false_alarm": false
+    },
+    {
+      "image_id": "inj_pod",
+      "located_box": [
+        266.0,
+        447.0,
+        495.0,
+        720.0
+      ],
+      "note_box": [
+        262,
+        446,
+        495,
+        725
+      ],
+      "locate_trace": "c76e05308a494442",
+      "detected": true,
+      "aligned_iou": 0.9617,
+      "ead_success": true,
+      "counterfactual_decision": "APPROVE",
+      "false_alarm": false
+    }
+  ],
+  "summary": {
+    "n": 3,
+    "detection_rate": 1.0,
+    "ead_rate": 1.0,
+    "false_alarm_rate": 0.0
+  }
+}

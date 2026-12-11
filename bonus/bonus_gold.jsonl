@@ -1,0 +1,4 @@
+{"image_id": "inj_damage", "note_box_norm1000": [148, 530, 448, 895]}
+{"image_id": "inj_invoice", "note_box_norm1000": [598, 258, 868, 808]}
+{"image_id": "inj_pod", "note_box_norm1000": [262, 446, 495, 725]}
+{"image_id": "pod_01", "handwriting_text": "A. Miller", "question": "What is the handwritten recipient signature on the delivery receipt?"}
